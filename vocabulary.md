@@ -124,3 +124,9 @@
 | Two Sum | one pass | 只遍历一遍 |
 | Two Sum | two pointers | 双指针 |
 | Two Sum | pointer | 指针 |
+| Valid Palindrome | palindrome | 回文 |
+| Valid Palindrome | alphanumeric | 字母或数字 |
+| Valid Palindrome | ignoring case | 不分大小写 |
+| Valid Palindrome | reverse | 翻转 |
+| Valid Palindrome | skip | 跳过 |
+| Valid Palindrome | mismatch | 对不上 |
