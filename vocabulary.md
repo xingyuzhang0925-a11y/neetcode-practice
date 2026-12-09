@@ -130,3 +130,10 @@
 | Valid Palindrome | reverse | 翻转 |
 | Valid Palindrome | skip | 跳过 |
 | Valid Palindrome | mismatch | 对不上 |
+| Binary Search | binary search | 二分查找 |
+| Binary Search | sorted in ascending order | 按升序排好 |
+| Binary Search | distinct | 互不相同的 |
+| Binary Search | halve | 砍掉一半 |
+| Binary Search | search range | 查找范围 |
+| Binary Search | integer division | 整除（`//`） |
+| Binary Search | recursion | 递归 |
