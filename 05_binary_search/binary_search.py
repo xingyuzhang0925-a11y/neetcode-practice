@@ -46,9 +46,42 @@ class SolutionBuiltIn:
         return -1
 
 
+# ---------- 写法 4：下界 Lower Bound · O(log n) time, O(1) space ----------
+# 找"第一个 >= target 的数"的位置，再看它是不是 target
+class SolutionLowerBound:
+    def search(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums)              # 注意：right 是 len，不减 1
+        while left < right:                     # 注意：没有等号
+            mid = left + (right - left) // 2
+            if nums[mid] >= target:
+                right = mid                     # mid 可能就是答案，留着
+            else:
+                left = mid + 1                  # mid 太小，不要了
+        if left < len(nums) and nums[left] == target:
+            return left
+        return -1
+
+
+# ---------- 写法 5：上界 Upper Bound · O(log n) time, O(1) space ----------
+# 找"第一个 > target 的数"的位置，它左边那个就是最后一个 <= target 的数
+class SolutionUpperBound:
+    def search(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums)
+        while left < right:
+            mid = left + (right - left) // 2
+            if nums[mid] > target:
+                right = mid                     # mid 可能就是"第一个大于"，留着
+            else:
+                left = mid + 1                  # mid <= target，不要了
+        if left > 0 and nums[left - 1] == target:
+            return left - 1
+        return -1
+
+
 # ---------- 自己测一下 / Quick tests ----------
 if __name__ == "__main__":
-    for cls in [Solution, SolutionRecursive, SolutionBuiltIn]:
+    for cls in [Solution, SolutionRecursive, SolutionBuiltIn,
+                SolutionLowerBound, SolutionUpperBound]:
         sol = cls()
         assert sol.search([-1, 0, 2, 4, 6, 8], 4) == 3
         assert sol.search([-1, 0, 2, 4, 6, 8], 3) == -1
@@ -56,4 +89,8 @@ if __name__ == "__main__":
         assert sol.search([5], 1) == -1
         assert sol.search([1, 3], 3) == 1
         assert sol.search([1, 3], 9) == -1
+        assert sol.search([1, 3], 0) == -1
+    # 有重复时：下界找第一个，上界找最后一个
+    assert SolutionLowerBound().search([1, 3, 3, 3, 5], 3) == 1
+    assert SolutionUpperBound().search([1, 3, 3, 3, 5], 3) == 3
     print("All tests passed ✅")

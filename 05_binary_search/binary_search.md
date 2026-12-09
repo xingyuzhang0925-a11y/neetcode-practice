@@ -29,6 +29,8 @@
 | 1 循环 ✅ | 左右两个边界，每次看中间，太小就把左边界移到中间右边，太大就把右边界移到中间左边，直到找到或范围为空 | *Keep left and right boundaries. Check the middle each time. If it's too small, move left to mid + 1; if it's too big, move right to mid − 1. Stop when found or when the range is empty.* |
 | 2 递归 | 同样的思路，但每次把"剩下的一半"交给函数自己再查一遍 | *Same idea, but the function calls itself on the half that's left.* |
 | 3 Python 自带 | 用 `bisect_left` 找到 target 应该在的位置，再检查那里是不是 target | *Use `bisect_left` to find where target would go, then check if it's actually there.* |
+| 4 下界 | 找第一个 ≥ target 的位置，再检查它是不是 target | *Find the first position whose value is greater than or equal to the target, then check if it's the target.* |
+| 5 上界 | 找第一个 > target 的位置，它左边那个就是最后一个 ≤ target 的，再检查是不是 target | *Find the first position whose value is greater than the target; the one just before it is the last value ≤ target, so check that.* |
 
 ---
 
@@ -118,7 +120,88 @@ class Solution:
 `bisect_left(nums, target)` 返回"target 如果要插进去，应该放在第几位"。它自己内部就是二分查找。
 面试时**不要只写这个**，面试官就是想看你自己写二分。可以最后补一句"Python 也有内置的 bisect 模块"。
 
-> NeetCode 上还有 Upper Bound / Lower Bound 两种写法，是二分查找的变形，后面做到相关的题再学。
+---
+
+## 写法 4：下界 Lower Bound
+
+**找的是：第一个 ≥ target 的数在哪。**找到以后，再检查那个位置是不是 target。
+
+```python
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums)          # right 是 len，不减 1
+        while left < right:                 # 没有等号
+            mid = left + (right - left) // 2
+            if nums[mid] >= target:
+                right = mid                 # mid 可能就是答案，留着
+            else:
+                left = mid + 1              # mid 太小，扔掉
+        if left < len(nums) and nums[left] == target:
+            return left
+        return -1
+```
+
+**走一遍：`nums = [-1, 0, 2, 4, 6, 8]`，`target = 4`**
+
+| 轮 | left | right | mid | nums[mid] | ≥ 4 吗？ | 下一步 |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 6 | 3 | 4 | ✅ | right = 3 |
+| 2 | 0 | 3 | 1 | 0 | ❌ | left = 2 |
+| 3 | 2 | 3 | 2 | 2 | ❌ | left = 3 |
+| 4 | left = right = 3，停 | | | | | nums[3] = 4 ✅，返回 **3** |
+
+## 写法 5：上界 Upper Bound
+
+**找的是：第一个 > target 的数在哪。**它左边那一个，就是最后一个 ≤ target 的数，再检查它是不是 target。
+
+```python
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums)
+        while left < right:
+            mid = left + (right - left) // 2
+            if nums[mid] > target:
+                right = mid                 # mid 可能就是"第一个大于"，留着
+            else:
+                left = mid + 1              # mid ≤ target，扔掉
+        if left > 0 and nums[left - 1] == target:
+            return left - 1
+        return -1
+```
+
+**走一遍：`nums = [-1, 0, 2, 4, 6, 8]`，`target = 4`**
+
+| 轮 | left | right | mid | nums[mid] | > 4 吗？ | 下一步 |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 6 | 3 | 4 | ❌ | left = 4 |
+| 2 | 4 | 6 | 5 | 8 | ✅ | right = 5 |
+| 3 | 4 | 5 | 4 | 6 | ✅ | right = 4 |
+| 4 | left = right = 4，停 | | | | | 看左边一个 nums[3] = 4 ✅，返回 **3** |
+
+### 下界和上界的区别（有重复数字时才看得出来）
+
+`nums = [1, 3, 3, 3, 5]`，`target = 3`
+
+| | 找的是 | 停在 | 返回 |
+|---|---|---|---|
+| 下界 | 第一个 ≥ 3 | 下标 1（第一个 3） | **1**：3 第一次出现的位置 |
+| 上界 | 第一个 > 3 | 下标 4（那个 5） | 4 − 1 = **3**：3 最后一次出现的位置 |
+
+### 普通二分 vs 下界 / 上界：两套规则别混
+
+| | 普通二分（写法 1） | 下界 / 上界（写法 4、5） |
+|---|---|---|
+| right 一开始 | `len(nums) - 1` | `len(nums)` |
+| while 条件 | `left <= right`（有等号） | `left < right`（没等号） |
+| 缩小右边 | `right = mid - 1` | `right = mid` |
+| 什么时候停 | 找到就停 | 一直缩到 left = right |
+| 最后 | 没找到返回 -1 | 要检查停的位置是不是 target |
+
+**为什么下界 / 上界里是 `right = mid`，不减 1？**
+因为 mid 可能就是要找的那个"第一个"，不能扔掉。普通二分里 mid 已经确定不是答案了，所以可以扔掉。
+
+**`mid = left + (right - left) // 2` 是什么？**
+和 `(left + right) // 2` 结果一样。Java、C++ 里 left + right 太大会溢出，所以这样写。Python 不会溢出，两种都行。
 
 ---
 
@@ -129,6 +212,8 @@ class Solution:
 | **1 循环** | **O(log n)** | **O(1)** | 每次砍一半；只用了 left、right、mid |
 | 2 递归 | O(log n) | O(log n) | 每次砍一半；递归要记住 log n 层 |
 | 3 bisect | O(log n) | O(1) | 内部就是二分 |
+| 4 下界 | O(log n) | O(1) | 每次砍一半 |
+| 5 上界 | O(log n) | O(1) | 每次砍一半 |
 
 ### 为什么是 O(log n)？
 
@@ -160,6 +245,8 @@ class Solution:
 | search range | 查找范围 |
 | integer division | 整除（`//`） |
 | recursion / recursive | 递归 |
+| lower bound / upper bound | 下界 / 上界 |
+| overflow | 溢出 |
 | logarithmic | 对数级的 |
 
 ## 容易错的地方 / Common mistakes
