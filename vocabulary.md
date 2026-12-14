@@ -137,3 +137,8 @@
 | Binary Search | search range | 查找范围 |
 | Binary Search | integer division | 整除（`//`） |
 | Binary Search | recursion | 递归 |
+| Koko Eating Bananas | pile | 一堆 |
+| Koko Eating Bananas | eating rate | 吃的速度 |
+| Koko Eating Bananas | round up / ceiling | 向上取整 |
+| Koko Eating Bananas | binary search on the answer | 对答案二分 |
+| Koko Eating Bananas | monotonic | 单调的 |
