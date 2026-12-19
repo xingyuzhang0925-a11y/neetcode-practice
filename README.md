@@ -29,6 +29,7 @@ My notes for the [NeetCode Blind 75](https://neetcode.io/practice) list, in Pyth
 | 4 | [Valid Palindrome](02_two_pointers/valid_palindrome.md) | Two Pointers | Easy | 2026-12-04 | 看了讲解 | 12/05 ☐ | 12/07 ☐ | 12/11 ☐ | 😐 |
 | 5 | [Binary Search](05_binary_search/binary_search.md) | Binary Search | Easy | 2026-12-09 | **自己独立写出来** ✨ | 12/10 ☐ | 12/12 ☐ | 12/16 ☐ | 🙂 |
 | 6 | [Koko Eating Bananas](05_binary_search/koko_eating_bananas.md) | Binary Search | Medium | 2026-12-19 | 看了讲解后写完 | 12/20 ☐ | 12/22 ☐ | 12/26 ☐ | 🙂 |
+| 7 | [Group Anagrams](01_arrays_hashing/group_anagrams.md) | Arrays & Hashing | Medium | 2026-12-19 | 看了讲解 | 12/20 ☐ | 12/22 ☐ | 12/26 ☐ | 😐 |
 
 > 复习完把 ☐ 改成 ✅。
 

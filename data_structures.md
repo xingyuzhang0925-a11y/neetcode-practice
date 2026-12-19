@@ -130,3 +130,19 @@ set()        # 空 set 要这样写
 
 > *"I'll use a **hash map** to store each number and its index."*
 > *"I'll use a **hash set** to keep track of the numbers I've seen."*
+
+---
+
+## 补充：tuple 和 defaultdict（Group Anagrams 里学的）
+
+| | 是什么 | 长相 | 什么时候用 |
+|---|---|---|---|
+| **tuple**（元组） | 和 list 很像，但**不能改** | `(1, 0, 2)` | 要拿一串东西**当 dict 的钥匙**时（list 不能当钥匙） |
+| **defaultdict** | 特殊的 dict，查不存在的钥匙时**自动给个默认值** | `defaultdict(list)` | 想往 dict 里的列表 append，又不想先判断钥匙在不在 |
+
+```python
+from collections import defaultdict
+res = defaultdict(list)
+res["opst"].append("tops")   # "opst" 原来不存在，自动变成 [] 再 append，不报错
+```
+

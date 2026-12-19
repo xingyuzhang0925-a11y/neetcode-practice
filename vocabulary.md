@@ -142,3 +142,7 @@
 | Koko Eating Bananas | round up / ceiling | 向上取整 |
 | Koko Eating Bananas | binary search on the answer | 对答案二分 |
 | Koko Eating Bananas | monotonic | 单调的 |
+| Group Anagrams | group (动词) | 分组 |
+| Group Anagrams | key | 钥匙、键 |
+| Group Anagrams | tuple | 元组 |
+| Group Anagrams | immutable | 不可改变的 |
