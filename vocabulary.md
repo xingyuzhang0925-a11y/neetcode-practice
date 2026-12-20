@@ -146,3 +146,6 @@
 | Group Anagrams | key | 钥匙、键 |
 | Group Anagrams | tuple | 元组 |
 | Group Anagrams | immutable | 不可改变的 |
+| Top K Frequent | most frequent | 出现最多的 |
+| Top K Frequent | bucket sort | 桶排序 |
+| Top K Frequent | heap / min-heap | 堆 / 小顶堆 |
